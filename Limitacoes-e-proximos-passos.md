@@ -13,9 +13,9 @@
 
 ## Próximos passos
 
-1. Deploy por pipeline (hoje manual).
+1. Validar o deploy por pipeline na VM real (primeira execução do `pac-update`).
 2. Observabilidade além do `/health`: métricas e alertas.
-3. Ambientes distintos (desenvolvimento, homologação e produção).
+3. Ambiente de homologação (hoje há desenvolvimento e produção).
 4. Coleta estruturada do feedback do gestor e termo de aceite assinado.
 5. Reexecutar os conjuntos A e B com a versão atual.
 

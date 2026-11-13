@@ -12,14 +12,26 @@ Os testes **não provam a interpretação do Gemini**; para isso há a [avaliaç
 |---|---|---|
 | `PAC checks` | push na `main`, pull request e manual | instala o lock de dependências, roda `ruff`, cria e carrega um Postgres descartável, executa os 341 testes e valida o corpus do classificador |
 | `CodeQL` | push na `main`, pull request, semanal e manual | análise estática de segurança do Python (`security-extended`) |
+| `Release` | depois que `PAC checks` passa na `main`, e manual | constrói a imagem, publica no GHCR (`sha-<commit>`), faz um teste de fumaça e promove para `:production` atrás do ambiente `production` |
 
 O banco do CI é descartável e usa credenciais próprias do CI, sem relação com produção.
+
+## Entrega contínua (sem SSH)
+
+O pipeline não acessa a VM. Um timer na VM (`pac-update.timer`, a cada 2 minutos) baixa a imagem `:production`; se ela mudou, recria o backend e o polling, confere o `/health` e **volta à imagem anterior se falhar**, sem repetir uma imagem que já falhou. O script (`deploy/oracle/pac-update.sh`) tem testes com `docker` e `curl` simulados.
+
+| Ambiente | Onde | Como é atualizado |
+|---|---|---|
+| Desenvolvimento | máquina local e Postgres descartável do CI | a cada commit |
+| Produção | VM Oracle, Docker Compose | pela promoção `:production`, com aprovação opcional |
+
+Detalhes, configuração única e reversão: [docs/cd.md](https://github.com/arthurhassuma/Asst.-Conversacional-de-BI-via-Aplicativo-de-Mensagens-com-IA/blob/main/docs/cd.md).
 
 ## Hospedagem
 
 VM da Oracle com Docker Compose: `db` (PostgreSQL 16), `backend` (FastAPI) e `polling`. Os contêineres usam `cap_drop: ALL`, `no-new-privileges` e sistema de arquivos `read_only`. O registro das rodadas de implantação está em [docs/deploy.md](https://github.com/arthurhassuma/Asst.-Conversacional-de-BI-via-Aplicativo-de-Mensagens-com-IA/blob/main/docs/deploy.md).
 
-> **Estado atual do deploy:** é **manual** (`scp`, `docker build`, `docker compose up`, verificação de `/health` e teste real no Telegram). A automação do deploy por pipeline ainda não existe; é um dos próximos passos.
+> **Estado do deploy:** o fluxo normal é o pipeline `Release` com atualização da VM por pull (seção acima). O deploy manual por `scp` ficou como recuperação de emergência. A primeira execução do timer em uma VM real é o teste de ponta a ponta; ela só foi simulada nos testes.
 
 ## Observabilidade
 
