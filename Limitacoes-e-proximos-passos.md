@@ -13,7 +13,7 @@
 
 ## Próximos passos
 
-1. Validar o deploy por pipeline na VM real (primeira execução do `pac-update`).
+1. Exercitar a reversão automática na VM real e reiniciar a VM com o timer ligado.
 2. Observabilidade além do `/health`: métricas e alertas.
 3. Ambiente de homologação (hoje há desenvolvimento e produção).
 4. Coleta estruturada do feedback do gestor e termo de aceite assinado.
