@@ -31,7 +31,7 @@ Detalhes, configuração única e reversão: [docs/cd.md](https://github.com/art
 
 VM da Oracle com Docker Compose: `db` (PostgreSQL 16), `backend` (FastAPI) e `polling`. Os contêineres usam `cap_drop: ALL`, `no-new-privileges` e sistema de arquivos `read_only`. O registro das rodadas de implantação está em [docs/deploy.md](https://github.com/arthurhassuma/Asst.-Conversacional-de-BI-via-Aplicativo-de-Mensagens-com-IA/blob/main/docs/deploy.md).
 
-> **Estado do deploy:** o fluxo normal é o pipeline `Release` com atualização da VM por pull (seção acima). O deploy manual por `scp` ficou como recuperação de emergência. Validado na VM real em 12/11/2026: a primeira atualização levou cerca de 1 minuto e um commit chegou à VM sozinho em 1 min 11 s depois da promoção (registro em `docs/cd.md`). A reversão só foi exercitada nos testes simulados.
+> **Estado do deploy:** o fluxo normal é o pipeline `Release` com atualização da VM por pull (seção acima). O deploy manual por `scp` ficou como recuperação de emergência. Validado na VM real em 12/11/2026: a primeira atualização levou cerca de 1 minuto e um commit chegou à VM sozinho em 1 min 11 s depois da promoção (registro em `docs/cd.md`). A VM também foi reiniciada: os três contêineres e o timer voltaram sozinhos em cerca de 1 minuto. A reversão só foi exercitada nos testes simulados.
 
 ## Observabilidade
 

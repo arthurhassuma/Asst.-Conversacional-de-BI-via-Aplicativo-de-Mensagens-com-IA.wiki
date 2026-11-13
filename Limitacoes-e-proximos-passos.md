@@ -13,7 +13,7 @@
 
 ## Próximos passos
 
-1. Exercitar a reversão automática na VM real e reiniciar a VM com o timer ligado.
+1. Exercitar a reversão automática na VM real (hoje só nos testes simulados).
 2. Notificação dos alertas (hoje só aparecem na interface do Prometheus) e subir o Prometheus na VM real.
 3. Ambiente de homologação (hoje há desenvolvimento e produção).
 4. Coleta estruturada do feedback do gestor e termo de aceite assinado.
