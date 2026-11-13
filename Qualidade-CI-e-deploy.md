@@ -2,7 +2,7 @@
 
 ## Testes
 
-341 testes (`python -m pytest -q --strict-markers`): política SQL, agente com cliente Gemini simulado, renderização, estado durável no Postgres real, integração com a role somente leitura e fluxo completo local (webhook → agente → PostgreSQL → resposta). Testes de mutação feitos à mão mostram que trocar uma regra de negócio (por exemplo o filtro de status de pedidos) derruba um teste.
+349 testes (`python -m pytest -q --strict-markers`): política SQL, agente com cliente Gemini simulado, renderização, estado durável no Postgres real, integração com a role somente leitura e fluxo completo local (webhook → agente → PostgreSQL → resposta). Testes de mutação feitos à mão mostram que trocar uma regra de negócio (por exemplo o filtro de status de pedidos) derruba um teste.
 
 Os testes **não provam a interpretação do Gemini**; para isso há a [avaliação](Avaliacao) com o modelo real.
 
@@ -10,7 +10,7 @@ Os testes **não provam a interpretação do Gemini**; para isso há a [avaliaç
 
 | Workflow | Quando | O que faz |
 |---|---|---|
-| `PAC checks` | push na `main`, pull request e manual | instala o lock de dependências, roda `ruff`, cria e carrega um Postgres descartável, executa os 341 testes e valida o corpus do classificador |
+| `PAC checks` | push na `main`, pull request e manual | instala o lock de dependências, roda `ruff`, cria e carrega um Postgres descartável, executa os 349 testes e valida o corpus do classificador |
 | `CodeQL` | push na `main`, pull request, semanal e manual | análise estática de segurança do Python (`security-extended`) |
 | `Release` | depois que `PAC checks` passa na `main`, e manual | constrói a imagem, publica no GHCR (`sha-<commit>`), faz um teste de fumaça e promove para `:production` atrás do ambiente `production` |
 
