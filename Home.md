@@ -14,6 +14,7 @@ Assistente em português do Brasil que permite a gestores consultar indicadores 
 | [Privacidade e LGPD](Privacidade-e-LGPD) | O que vai e o que não vai ao provedor de IA |
 | [Avaliação](Avaliacao) | Casos, critérios, resultados e o que não é comparável |
 | [Qualidade, CI e deploy](Qualidade-CI-e-deploy) | Testes, pipeline, CodeQL e hospedagem |
+| [Observabilidade](Observabilidade) | Logs, métricas Prometheus, alertas e limites |
 | [Decisões de projeto](Decisoes-de-projeto) | Por que Gemini, SQL por modelo fixo, base sintética etc. |
 | [Limitações e próximos passos](Limitacoes-e-proximos-passos) | O que o projeto ainda não faz |
 

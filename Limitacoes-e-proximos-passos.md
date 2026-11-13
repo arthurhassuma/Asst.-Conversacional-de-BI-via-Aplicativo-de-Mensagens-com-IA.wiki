@@ -14,7 +14,7 @@
 ## Próximos passos
 
 1. Exercitar a reversão automática na VM real e reiniciar a VM com o timer ligado.
-2. Observabilidade além do `/health`: métricas e alertas.
+2. Notificação dos alertas (hoje só aparecem na interface do Prometheus) e subir o Prometheus na VM real.
 3. Ambiente de homologação (hoje há desenvolvimento e produção).
 4. Coleta estruturada do feedback do gestor e termo de aceite assinado.
 5. Reexecutar os conjuntos A e B com a versão atual.

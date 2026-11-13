@@ -39,7 +39,7 @@ Por padrão a fila e as sessões ficam em memória. Com `STATE_DATABASE_URL`, fi
 | `scripts/` | `manage_db` (init, seed, validate), avaliação, treino |
 | `evaluation/` | Conjuntos de casos e pontuação |
 | `training/` | Corpus e treino do classificador de intenções |
-| `tests/` | 349 testes |
+| `tests/` | 359 testes |
 | `deploy/oracle/` | Compose e configuração da hospedagem |
 | `docs/` | Relatório, avaliação, experimentos, reprodução |
 

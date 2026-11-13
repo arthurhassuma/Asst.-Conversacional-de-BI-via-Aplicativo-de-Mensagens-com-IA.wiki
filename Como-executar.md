@@ -41,4 +41,4 @@ bi-db validate
 python -m pytest -q --strict-markers
 ```
 
-Sem banco de teste, 297 testes passam e 52 de integração são pulados. Com `TEST_DATABASE_URL` e `TEST_STATE_ADMIN_URL` apontando para um banco **descartável**, os 349 passam. A receita completa, incluindo a avaliação real com o Gemini, está no [guia de reprodução](https://github.com/arthurhassuma/Asst.-Conversacional-de-BI-via-Aplicativo-de-Mensagens-com-IA/blob/main/docs/reproducao.md).
+Sem banco de teste, 307 testes passam e 52 de integração são pulados. Com `TEST_DATABASE_URL` e `TEST_STATE_ADMIN_URL` apontando para um banco **descartável**, os 359 passam. A receita completa, incluindo a avaliação real com o Gemini, está no [guia de reprodução](https://github.com/arthurhassuma/Asst.-Conversacional-de-BI-via-Aplicativo-de-Mensagens-com-IA/blob/main/docs/reproducao.md).
